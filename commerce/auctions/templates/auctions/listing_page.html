@@ -1,0 +1,97 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+
+    <!-- Message for the winner of the auction / announcement that the auction is closed -->
+    {% if not listing.active %}
+        {% if user.is_authenticated and listing.winner == user %}
+            <div class="winner-banner">
+                Congratulations! You have won this auction!
+            </div>
+
+        {% elif listing.winner %}
+            <div class="winner-banner">
+                Auction closed. Winner: <strong>{{ listing.winner.username }}</strong>
+            </div>
+        {% else %}
+            <div class="winner-banner">
+                Auction closed. No bids were placed.
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <div class="listing-item">
+        {% if listing.image_url %}
+            <div class="listing-img">
+                <img src="{{ listing.image_url }}" alt="{{ listing.title }}" style="max-width:250px">
+            </div>
+        {% endif %}
+
+        <!-- Listing content -->
+        <div class="listing-content">
+            <h3 class="listing-title">Listing: {{ listing.title }}</h3>
+
+            <p class="current-bid">
+                Current Price: ${{ current_bid.bid_amount|default:listing.starting_bid }}
+            </p>
+
+        {% if user.is_authenticated %}
+            <!-- Watchlist form -->
+            <form method="POST" action="{% url 'toggle_watchlist' listing.id %}">
+                {% csrf_token %}
+                {% if user in listing.watchers.all %}
+                    <button class="btn-watchlist" type="submit">Remove from Watchlist</button>
+                {% else %}
+                    <button class="btn-watchlist" type="submit">Add to watchlist</button>
+                {% endif %}
+            </form>
+
+            <!-- Bid form -->
+            <form method="POST" action="{% url 'place_bid' listing.id %}">
+                {% csrf_token %}
+                <input class="bid-input-field" type="text" step="0.01" name="bid_amount" placeholder="Bid">
+                <button class="btn-bid" type="submit">Place bid</button>
+
+                <!-- Error message, if bid is not big enough -->
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <p{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </form>
+        {% endif %}
+
+            <!-- Listing description -->
+            <p class="starting-bid">Starting Price: ${{ listing.starting_bid }}</p>
+
+            <!-- Close auction -->
+            {% if user.is_authenticated and user == listing.user and listing.active %}
+                <form method="POST" action="{% url 'close_auction' listing.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-close">Close Auction</button>
+                </form>
+            {% endif %}
+
+            <p class="listing-description"><strong>Description: </strong>{{ listing.description }}</p>
+
+            <!-- Comment on listings  -->
+             {% if user.is_authenticated %}
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <textarea class="comment-area" name="comment_text" placeholder="Add a comment..." required></textarea>
+                    <button type="submit" class="btn-comment">Post comment</button>
+                </form>
+
+                <!-- Display the comments -->
+                <h3>Comments</h3>
+                {% for comment in listing.comments.all %}
+                    <p><strong>{{ comment.user.username }}</strong>: {{ comment.comment }}</p>
+                {% empty %}
+                    <p>No comments yet.</p>
+                {% endfor %}
+             {% endif %}
+        </div>
+    </div>
+{% endblock %}

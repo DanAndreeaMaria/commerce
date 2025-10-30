@@ -1,0 +1,205 @@
+body {
+    padding: 10px;
+}
+
+/* Style for create new listing */
+.listing {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    padding: 12px 24px;
+}
+
+.listing > div {
+    display: flex;
+    align-items: center;
+}
+
+.listing label {
+    width: 120px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.listing input, 
+.listing textarea, 
+.listing select {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 15px;
+}
+
+.current-bid {
+    font-weight: 500;
+    font-size: 20px;
+    color: rgb(89, 192, 158);
+}
+
+.btn-listing {
+    padding: 6px 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    background-color:darkolivegreen;
+    color: #fff;
+    cursor: pointer;
+    align-self: flex-start;
+    margin: 10px 0;
+}
+
+.btn-listing:hover {
+    background-color: olivedrab;
+} 
+
+/* Style for active listings */
+.listing-item {
+    display: flex;
+    flex-direction: row;
+    margin: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.listing-item div {
+    width: 300px;
+}
+
+.listing-img {
+    margin-left: 10px;
+}
+
+.listing-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.listing-title {
+    font-weight: 400;
+}
+
+.starting-bid {
+    font-weight: 700;
+    font-size: 20px;
+    color: rgb(108, 108, 207);
+}
+
+.bid-input-field {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    height: 39px;
+}
+
+.listing-description {
+    font-weight: 400;
+    color: rgb(110, 110, 110);
+}
+
+.btn-watchlist {
+    padding: 3px 6px;
+    font-size: 12px;
+    border-radius: 5px;
+    border: none;
+    background-color: #b6b6b6;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-watchlist:hover {
+    background-color: #969696;
+}
+
+.btn-bid {
+    padding: 6px 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    background-color: purple;
+    color: #fff;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.btn-bid:hover {
+    background-color: rgb(158, 65, 158);
+}
+
+.btn-close {
+    padding: 6px 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    background-color: green;
+    color: #fff;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.btn-close:hover {
+    background-color: rgb(3, 83, 3);
+}
+
+.btn-comment {
+    padding: 6px 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    background-color: rosybrown;
+    color: #fff;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.btn-comment:hover {
+    background-color: rgb(150, 113, 113);
+}
+
+/* Fade out 'bid' message after 3 seconds */
+.messages p {
+    color: #ff0000;
+    animation: fadeOut 0.5s ease forwards;
+    animation-delay: 3s;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+}
+.winner-banner {
+    background-color: #d1e7dd;
+    color: #363636;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.comment-area {
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: none;
+    margin-bottom: 12px;
+}
+
+/* Watchlist */
+.listing-item-separate {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 500px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+.listing-item-separate div {
+    width: 300px;
+}
